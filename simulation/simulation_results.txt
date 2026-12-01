@@ -1,0 +1,7 @@
+VCD info: dumpfile reconfig_wave.vcd opened for output.
+CONFIGURABLE MAC ARRAY TEST
+LOW MODE:               30           0           0           0
+MEDIUM MODE:            30          14           0           0
+HIGH MODE:              30          14          10         105
+TEST COMPLETED
+testbench_reconfig/mac_array_reconfig_tb.v:46: $finish called at 30000 (1ps)
