@@ -52,7 +52,37 @@ The system consists of:
 5. Switch-based mode selection logic
 6. LED output interface
 
-An architecture diagram will be added here.
+```mermaid
+flowchart TD
+    A["PYNQ-Z2 FPGA Board"]
+    B["Clock and Reset"]
+    C["Switch Inputs SW[1:0]"]
+    D["Mode Selection Logic"]
+    E["PicoRV32 RISC-V Processor"]
+    F["Memory-Mapped Interface"]
+    G["MAC Peripheral"]
+    H["MAC Controller"]
+    I["Configurable MAC Array"]
+    J["Computation Results"]
+    K["LED Output"]
+
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+    D --> E
+    E <--> F
+    F <--> G
+    D --> H
+    G --> H
+    H --> I
+    I --> J
+    J --> G
+    J --> K
+```
+
+
+
 
 ## Verification and Results
 
