@@ -1,56 +1,53 @@
 # RISC-V Based Configurable MAC Array Accelerator on FPGA
 
-A configurable Multiply-Accumulate (MAC) accelerator integrated with a RISC-V processor and implemented on the PYNQ-Z2 FPGA board using Verilog HDL.
+A configurable Multiply-Accumulate (MAC) accelerator integrated with a PicoRV32 RISC-V processor and implemented on the PYNQ-Z2 FPGA board using Verilog HDL.
 
-## Project Overview
+## 1. Project Overview
 
-This project implements a RISC-V based hardware acceleration system designed to perform Multiply-Accumulate operations using configurable processing resources.
+This project implements a RISC-V-based hardware acceleration system that performs Multiply-Accumulate operations using a configurable array of processing units.
 
-The system integrates the PicoRV32 RISC-V processor with a custom MAC accelerator through a memory-mapped interface. Different operating modes can be selected using onboard switches, allowing the accelerator configuration to be changed dynamically.
+The system integrates the PicoRV32 RISC-V processor with a custom MAC accelerator through a memory-mapped peripheral interface. The accelerator supports multiple operating modes, allowing different numbers of MAC units to be activated depending on the selected configuration.
 
-## Key Features
+The operating mode is selected using onboard switches on the PYNQ-Z2 FPGA board. The design includes clock and reset logic, a MAC controller, configurable computation units, and LED-based hardware output indication.
 
-- PicoRV32 RISC-V processor integration
-- Custom MAC accelerator designed using Verilog HDL
-- Configurable operating modes
-- Memory-mapped peripheral interface
-- Switch-based mode selection
-- LED-based hardware output indication
-- RTL simulation and FPGA implementation
+## 2. Key Features
 
-## Hardware Platform and Tools
+- PicoRV32 RISC-V processor integration.
+- Custom MAC accelerator implemented in Verilog HDL.
+- Configurable MAC array supporting 16, 64, and 256 active MAC units.
+- Memory-mapped peripheral interface.
+- Hardware switch-based mode selection.
+- LED-based hardware output indication.
+- RTL simulation using Icarus Verilog.
+- Waveform analysis using GTKWave.
+- FPGA synthesis, implementation, and bitstream generation using Vivado.
+
+## 3. Hardware Platform and Software Tools
 
 | Component | Details |
 |---|---|
-| FPGA Board | PYNQ-Z2 |
-| FPGA Device | XC7Z020CLG400-1 |
+| FPGA board | PYNQ-Z2 |
+| FPGA device | XC7Z020CLG400-1 |
 | Processor | PicoRV32 RISC-V |
-| Hardware Description Language | Verilog HDL |
-| Design Tool | Xilinx Vivado |
-| Simulation | Icarus Verilog |
-| Waveform Analysis | GTKWave |
+| HDL | Verilog |
+| FPGA design software | Xilinx Vivado 2025.2.1 |
+| RTL simulator | Icarus Verilog |
+| Waveform viewer | GTKWave |
+| Board interface | Onboard switches and LEDs |
 
-## Operating Modes
+## 4. System Architecture
 
-The accelerator supports three configurations:
+The system consists of the following functional blocks:
 
-| Mode | Active MAC Units |
-|---|---:|
-| LOW (00) | 16 |
-| MEDIUM (01) | 64 |
-| HIGH (10) | 256 |
+1. **PicoRV32 processor:** Provides the RISC-V processing core.
+2. **Memory-mapped interface:** Enables communication between the processor and the MAC peripheral.
+3. **MAC peripheral:** Handles accelerator register access and computation results.
+4. **MAC controller:** Controls the operation of the configurable MAC array.
+5. **MAC array:** Contains the Multiply-Accumulate processing units.
+6. **Mode selection logic:** Synchronizes and interprets the physical switch inputs.
+7. **Output interface:** Provides computation result indication through onboard LEDs.
 
-The fourth switch combination (11) is also included in the hardware mode-selection observations.
-
-## System Architecture
-
-The system consists of:
-1. PicoRV32 processor
-2. Memory-mapped MAC peripheral
-3. MAC controller
-4. Configurable MAC computation units
-5. Switch-based mode selection logic
-6. LED output interface
+### Architecture Diagram
 
 ```mermaid
 flowchart TD
@@ -81,16 +78,58 @@ flowchart TD
     J --> K
 ```
 
+## 5. Operating Modes
 
+The accelerator supports three primary operating configurations.
 
+| Switch configuration | Mode | Active MAC units |
+|---|---|---:|
+| 00 | LOW | 16 |
+| 01 | MEDIUM | 64 |
+| 10 | HIGH | 256 |
+| 11 | Additional hardware-observed configuration | See hardware observations |
 
-## Verification and Results
+The number of active MAC units increases with the selected operating mode, allowing the design to demonstrate scalable parallel computation.
+
+## 6. Repository Structure
+
+```text
+riscv-mac-array-accelerator/
+│
+├── README.md
+│
+├── docs/
+│   ├── PROCEDURE.md
+│   ├── EXECUTION.md
+│   └── utilization_check.rpt
+│
+├── rtl/
+│   ├── mac_array.v
+│   ├── mac_controller.v
+│   ├── mac_peripheral.v
+│   ├── mac_unit.v
+│   ├── pynq_mac_top.v
+│   └── riscv_mac_system.v
+│
+├── processor/
+│   └── picorv32/
+│
+├── constraints/
+│
+├── simulation/
+│
+└── testbench/
+```
+
+The structure above describes the principal project components. Additional files and generated Vivado outputs may be present in their respective directories.
+
+## 7. Verification and Experimental Results
 
 The design was verified through RTL simulation and hardware testing on the PYNQ-Z2 FPGA board.
 
-Simulation verified the configurable MAC modes and computation outputs.
+### 7.1 Simulation Results
 
-### Simulation Results
+The following results were observed during simulation:
 
 | Mode | Result 0 | Result 1 | Result 2 | Result 3 |
 |---|---:|---:|---:|---:|
@@ -98,22 +137,74 @@ Simulation verified the configurable MAC modes and computation outputs.
 | MEDIUM | 30 | 14 | 0 | 0 |
 | HIGH | 30 | 14 | 10 | 105 |
 
-### Hardware Testing
+The simulation verified the mode-dependent computation behavior and the corresponding result outputs.
 
-The design was programmed onto the PYNQ-Z2 FPGA board. Onboard switches were used to select operating modes, and LEDs were observed to verify hardware response.
+### 7.2 Hardware Verification
 
-Screenshots of simulation waveforms and FPGA hardware testing will be added here.
+The synthesized design was implemented on the PYNQ-Z2 FPGA board.
 
-## Repository Structure
+Hardware verification involved:
 
-The RTL source files, testbenches, simulation evidence, and project documentation will be organized here.
+- Programming the generated FPGA bitstream.
+- Selecting operating modes using onboard switches.
+- Observing LED output behavior.
+- Checking the response of the accelerator to different switch configurations.
 
-## Future Improvements
+The hardware observations included all four switch combinations.
 
-- Performance and resource utilization analysis
-- More extensive hardware verification
-- Integration with additional RISC-V software workloads
-- Further optimization of the MAC architecture
+### 7.3 FPGA Resource Utilization
+
+The Vivado utilization report is available at:
+
+`docs/utilization_check.rpt`
+
+It provides the synthesized FPGA resource utilization information.
+
+### 7.4 Verification Evidence
+
+Add the following evidence as it becomes available:
+
+- RTL simulation waveform screenshots.
+- Vivado synthesis and implementation reports.
+- FPGA hardware photographs showing switch configurations.
+- Hardware output observations.
+
+## 8. Installation and Requirements
+
+### Required Software
+
+1. Xilinx Vivado 2025.2.1.
+2. Icarus Verilog.
+3. GTKWave.
+4. Git.
+5. Windows Command Prompt or a compatible terminal.
+
+### Hardware Requirements
+
+- PYNQ-Z2 FPGA development board.
+- Compatible 12 V, 2.5 A power adapter.
+- USB programming connection.
+- Computer with Vivado installed.
+
+Exact versions of Icarus Verilog and GTKWave should be recorded from the installed systems.
+
+## 9. Documentation
+
+Detailed project documentation is provided in the `docs/` directory.
+
+| Document | Description |
+|---|---|
+| `PROCEDURE.md` | Design methodology, algorithm, architecture, and step-by-step operation |
+| `EXECUTION.md` | Installation, simulation, Vivado implementation, and hardware execution |
+| `utilization_check.rpt` | FPGA resource utilization report |
+
+## 10. Future Improvements
+
+- Performance and resource utilization optimization.
+- More extensive hardware verification.
+- Integration with additional RISC-V software workloads.
+- Improved MAC array scalability.
+- Further optimization of the processor-accelerator interface.
 
 ## Author
 
