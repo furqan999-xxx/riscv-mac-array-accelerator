@@ -209,5 +209,8 @@ Detailed project documentation is provided in the `docs/` directory.
 ## Author
 
 **MD Furqan Savanur**  
+**Uday U M**
+**Tanushri B**
+**Niharika**
 B.E. Electronics and Communication Engineering  
 KLE Technological University
